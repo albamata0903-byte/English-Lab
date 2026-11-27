@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>El zoo se ha liado · English Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff6df;color:#223433;font:18px/1.5 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:25px}header{display:flex;justify-content:space-between;gap:12px;font-weight:800;color:#235449}h1{line-height:1.05;font-size:clamp(39px,8vw,68px);letter-spacing:-.06em;margin:22px 0}h2{line-height:1.2}article{background:white;border:2px solid #243633;border-radius:22px;padding:clamp(16px,4vw,32px);box-shadow:5px 6px #243633}.scene{display:grid;place-content:center;text-align:center;min-height:135px;border-radius:18px;background:#e5f6c7;font-size:65px}.cold{background:#dbf2ff}.sea{background:#bcebe9}.sand{background:#ffe2a6}.jungle{background:#d1efac}.tag{color:#235449;font-weight:800}.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}button,input{font:inherit;border-radius:12px;padding:11px 16px;border:2px solid #243633}button{cursor:pointer;background:#e9f6cf;font-weight:750}button:hover{background:#c5ef96}button:focus-visible,input:focus-visible{outline:4px solid #aa63cd}button:disabled{opacity:.55;cursor:default}.next{background:#ffd885}.status{min-height:1.6em;font-weight:bold}.rule{padding:10px 16px;background:#efe5ff;border-radius:10px}input{width:100%;margin:6px 0}footer{margin-top:24px;color:#37534a}small{font-size:15px}</style>
+<main><header><span>ENGLISH LAB / ZOO CLUB</span><span id="progress"></span></header><h1>El zoo se ha liado 🐾</h1><article id="card"></article><footer>Por turnos: uno lleva el ratón y el otro dice la frase. Cambiad en cada pantalla.</footer></main>
+<script>
+const places={Arctic:['🧊 ❄️ 🏔️','cold'],jungle:['🌿 🌴 🌳','jungle'],ocean:['🌊 🫧 🪸','sea'],desert:['☀️ 🌵 🏜️','sand']};
+const levels=[
+ ['look','A polar bear','🐻‍❄️','Arctic'],
+ ['fix','A camel','🐪','desert','the Arctic'],
+ ['look','A toucan','🦜','jungle'],
+ ['fix','A dolphin','🐬','ocean','the desert'],
+ ['note','La fórmula del cartel','A dolphin lives in the ocean.','Lives in indica dónde vive. Fíjate: un animal → lives, con s.'],
+ ['listen','A polar bear','🐻‍❄️','Arctic'],
+ ['fix','A toucan','🦜','jungle','the ocean'],
+ ['listen','A camel','🐪','desert'],
+ ['note','¿Dónde vive o qué come?','A panda lives in a forest. A panda eats bamboo.','Lives in + lugar. Eats + comida.'],
+ ['food','A panda','🐼','bamboo',['fish','bamboo','insects']],
+ ['food','A dolphin','🐬','fish',['fish','grass','fruit']],
+ ['write']
+];
+let i=0;const $=s=>document.querySelector(s);const btn=(s,cl='')=>'<button class="'+cl+'">'+s+'</button>';
+function next(){if(window.speechSynthesis)speechSynthesis.cancel();i++;render()}
+function speak(s){if(!window.speechSynthesis){$('#status').textContent='Pide a tu profe que lea la frase.';return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-GB';u.rate=.8;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error)&&$('#status'))$('#status').textContent='No se ha podido reproducir. Pide a tu profe que lea la frase.'};speechSynthesis.speak(u)}
+function render(){
+ const c=$('#card');$('#progress').textContent=i===0?'':Math.min(i,levels.length)+' / '+levels.length;
+ if(i===0){c.innerHTML='<div class="scene" aria-hidden="true">🐪 🐬 🐻‍❄️</div><h2>¡Los carteles están cambiados!</h2><p>Mira las pistas, escucha a la cuidadora y arregla el zoo.</p>'+btn('Entrar al zoo','next');c.querySelector('button').onclick=next;return}
+ if(i>levels.length){c.innerHTML='<div class="scene" aria-hidden="true">🏅 🐾</div><h2>¡Zoo arreglado!</h2><p>Último juego: leed vuestras pistas sin decir el nombre del animal.</p>'+btn('Volver a empezar');c.querySelector('button').onclick=()=>{i=0;render()};return}
+ const [type,a,b,h,extra]=levels[i-1];const scene=(pic,cls='')=>'<div class="scene '+cls+'" aria-hidden="true">'+pic+'</div>';
+ if(type==='look'||type==='note'){c.innerHTML=type==='look'?scene(b+' '+places[h][0],places[h][1])+'<h2>Postal del zoo</h2><p class="rule">'+a+' <b>lives in</b> the '+h+'.</p><p>Señala el animal y el lugar. Después, leed la frase en voz alta.</p>':scene(i===5?'🐬 🌊':'🐼 🎋')+'<h2>'+a+'</h2><p class="rule">'+b+'</p><p>'+h+'</p>';c.innerHTML+=btn('Siguiente','next');c.querySelector('button').onclick=next;return}
+ if(type==='write'){c.innerHTML=scene('🔍 🐾')+'<h2>Animal secreto</h2><p>Elige un animal. Escribe dónde vive y otra pista sin decir su nombre.</p><label>It lives in…<input maxlength="100"></label><label>It eats… / It has got…<input maxlength="100"></label><p>Ahora lee tus pistas. ¿Puede adivinarlo tu compañero?</p>'+btn('Cerrar el zoo','next');c.querySelector('button').onclick=next;return}
+ const food=type==='food',listen=type==='listen',answer=food?h:'the '+h,phrase=a+(food?' eats ':' lives in ')+answer+'.';
+ const options=food?extra:['the jungle','the desert','the Arctic','the ocean'];
+ c.innerHTML=scene(b)+'<h2>'+(listen?'Escucha a la cuidadora':food?'¿Qué come?':'Arregla el cartel')+'</h2><p>'+(listen?'Escucha y elige el lugar que oigas.':food?a+' eats…':'El cartel dice: <s>'+a+' lives in '+extra+'.</s>')+'</p>'+(listen?btn('🔊 Escuchar'):'')+'<div class="opts">'+options.map(x=>btn(x)).join('')+'</div><p class="status" id="status" role="status"></p><div id="more"></div>';
+ if(listen)c.querySelector('button').onclick=()=>speak(phrase);
+ c.querySelectorAll('.opts button').forEach(x=>x.onclick=()=>{
+ if(x.textContent!==answer){$('#status').textContent=listen?'Escucha otra vez y prueba con otro lugar.':'¡Prueba otra opción!';return}
+ c.querySelectorAll('.opts button').forEach(k=>k.disabled=true);$('#status').textContent='¡Bien! '+phrase;
+ $('#more').innerHTML=btn('Siguiente','next');$('#more button').onclick=next;$('#more button').focus()
+ });
+}
+render();
+</script>
