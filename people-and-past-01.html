@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>English Lab – People & the Past</title><style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ee;color:#29243c;font:18px/1.5 system-ui,sans-serif}main{max-width:740px;margin:auto;padding:16px}header{background:#453176;color:white;border-radius:20px;padding:22px}h1,h2,p{margin:.45em 0}section{background:white;border-radius:18px;padding:18px;margin:12px 0}button,textarea{font:inherit;border:2px solid #cbbce8;border-radius:10px;padding:9px;color:inherit;background:white}button{min-height:44px;cursor:pointer;margin:4px}button.on{color:white;background:#583893}textarea{width:100%;margin-top:8px}a{color:#453176}.tag{color:#533694;font-weight:bold}.note{background:#e8f4eb;padding:12px;border-radius:10px}.words{background:#eee5fc;padding:10px;border-radius:10px;font-weight:bold}.ok{background:#dff2e4;color:#15462e}.bad{background:#fbe2e2;color:#77272e}#feedback:not(:empty){padding:12px;border-radius:10px}progress{width:100%;accent-color:#6244a0}li{margin-bottom:10px}@media print{header,nav,#top,#task,#status,button{display:none!important}}
+</style><main><header><small>ENGLISH LAB · STUDENT ZONE</small><h1>People &amp; the Past</h1><p>Jobs, was / were and childhood memories</p></header><p id="top"><a href="./index.html">← Student Zone</a></p><nav id="nav" aria-label="Missions"></nav><div id="status"></div><section id="task"></section><section id="report" hidden></section></main>
+<script>
+const data=[
+["Job detective","Lee qué hace la persona. Recuerda a/an con profesiones en singular.",[
+["Read the clue. Write the job.","I write news stories and interview people.",["journalist"]],
+["Read the clue. Write the job.","I design and make new things.",["inventor"]],
+["Use the key words. Write a sentence.","musician · play · guitar",["A musician plays the guitar","A musician plays guitar"],"¿Quién? ¿Qué hace? Con a musician, el verbo lleva -s."]]],
+["Repair the cards","Para corregir: niega el dato y escribe el correcto. No, he isn’t. He’s a chef.",[
+["Read and correct. Write both sentences.","Mila: scientist. Incorrect card: Mila is a journalist.",["No, she isn't. She's a scientist"]],
+["Read and correct. Write both sentences.","Theo: builder. Incorrect card: Theo is an inventor.",["No, he isn't. He's a builder"]],
+["Use the key words. Write a question.","actor · be · you · want",["Do you want to be an actor"],"Empieza con Do you…?"]]],
+["Past or not?","I/he/she/it → was. You/we/they → were. Negativas: wasn’t / weren’t.",[
+["Complete the sentence.","My uncle ___ a chef in 2005.",["was"]],
+["Complete the sentence.","We ___ at home. We were at school.",["weren't"]],
+["Correct the sentence. Write it in full.","The musicians was tired after the concert.",["The musicians were tired after the concert"]],
+["Order the words. Write the sentence.","a train · was · my favourite toy",["My favourite toy was a train","My favorite toy was a train"]]]],
+["Childhood interview","Para preguntar: Was/Were + sujeto. Respuesta corta: Yes, she was. / No, they weren’t.",[
+["Use the key words. Write a question.","shy · Iris",["Was Iris shy"]],
+["Use the key words. Write a question.","noisy · the twins",["Were the twins noisy"]],
+["Read the card. Write a short answer and a correction.","Iris: noisy • toy: yellow bike. Was Iris quiet?",["No, she wasn't. She was noisy"]],
+["Read the card. Write a short answer.","The twins: shy • favourite food: pasta. Were the twins shy?",["Yes, they were"]]]],
+["Read the diary","Localiza la frase que contiene la pista antes de contestar.",[
+["Read and answer in a full sentence.","How old was the writer in 2002?",["The writer was seven","The writer was seven years old","The writer was 7","The writer was 7 years old","I was seven"]],
+["Read and answer in a full sentence.","What was the dad’s job?",["He was a musician","The dad was a musician","The writer's dad was a musician","My dad was a musician"]],
+["Read and write a short answer.","Were the writer and the sister quiet when they played?",["No, they weren't"]],
+["Correct the sentence.","The writer’s favourite toy was a red train.",["The writer's favourite toy was a blue robot","The writer's favorite toy was a blue robot"]]],"In 2002, I was seven. My mum was a scientist and my dad was a musician. My sister and I were shy, but we weren’t quiet when we played together. My favourite toy was a blue robot. My sister’s favourite toy was a red train."],
+["Write your memories","Apunta palabras clave, di la frase en voz alta y después escríbela. Puedes empezar con When I was little…",[
+["Write 4–5 sentences about when you were little.","Include your age, what you were like, your favourite toy and your favourite food. Add a negative sentence. You can invent the details.",null]]]
+];
+const el=x=>document.getElementById(x), key="people-past-el-01";let state={},i=0,j=0;
+try{state=JSON.parse(localStorage.getItem(key))||{}}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function n(tag,s,cls){let e=document.createElement(tag);if(s)e.textContent=s;if(cls)e.className=cls;return e}
+function button(s,f,cls){let e=n("button",s,cls);e.type="button";e.onclick=f;return e}
+function norm(s){return s.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\b(she's|he's|isn't|wasn't|weren't)\b/g,x=>({"she's":"she is","he's":"he is","isn't":"is not","wasn't":"was not","weren't":"were not"}[x])).replace(/^an? /,"").replace(/\s+/g," ").trim()}
+function status(){let p=n("progress");p.max=data.reduce((a,m)=>a+m[2].length,0);p.value=Object.values(state).filter(v=>v.checked).length;p.setAttribute("aria-label","Checked activities");el("status").replaceChildren(n("small",p.value+" / "+p.max+" checked"),p)}
+function render(focus){
+ const [title,tip,items,diary]=data[i], [instr,clue,answers,hint]=items[j],k=i+"-"+j,task=el("task");
+ el("report").hidden=true;task.hidden=false;
+ el("nav").replaceChildren(...data.map((m,z)=>{let b=button((z+1)+". "+m[0],()=>{i=z;j=0;render(true)},i===z?"on":"");b.setAttribute("aria-current",String(i===z));return b}));
+ let h=n("h2",title);h.tabIndex=-1;task.replaceChildren(n("p","MISSION "+(i+1)+" · TASK "+(j+1)+" / "+items.length,"tag"),h,n("p",instr));
+ if(diary)task.append(n("p",diary,"note"));
+ task.append(n("p",clue,"words"));
+ let tips=n("details");tips.append(n("summary","Quick tip"),n("p",tip));task.append(tips);
+ let label=n("label","Your answer");label.htmlFor="answer";let x=n("textarea");x.id="answer";x.rows=answers?2:6;x.value=state[k]?.text||"";
+ let f=n("p");f.id="feedback";f.setAttribute("aria-live","polite");task.append(label,x,f);
+ x.oninput=()=>{state[k]={text:x.value};save();status();f.textContent=""};
+ task.append(button(answers?"Check answer":"Save writing",()=>{
+  if(!x.value.trim()){f.className="";f.textContent="Write an answer first.";return}
+  let ok=answers?answers.some(s=>norm(x.value)===norm(s)):null;
+  state[k]={text:x.value,checked:true,ok};save();status();f.className=ok===true?"ok":ok===false?"bad":"note";
+  f.textContent=ok===true?"Correct!":ok===false?"Try again. "+(hint||tip)+" You can compare your wording with the example.":"Saved for your teacher. Check your points and was / were.";
+  if(ok===false)f.append(document.createElement("br"),button("Show example",()=>{f.textContent="Example: "+answers[0]+(/[?.]$/.test(answers[0])?"":instr.includes("question")?"?":".")}));
+ },"on"),button("Next →",()=>{if(j+1<items.length)j++;else if(i<5){i++;j=0}else{return results()}render(true)}),button("Results",results));
+ status();if(focus)h.focus();
+}
+function results(){el("task").hidden=true;let r=el("report");r.hidden=false;let h=n("h2","My results");h.tabIndex=-1;r.replaceChildren(h,n("p",Object.values(state).filter(v=>v.ok===true).length+" matched the answer key. Your teacher can review your other answers."));
+ let list=n("ol");data.forEach((m,a)=>m[2].forEach((q,b)=>{let s=state[a+"-"+b];if(s?.text?.trim()){let l=n("li");l.append(n("strong",m[0]+" · "+(b+1)+": "+q[1]),n("p",s.text),n("small",s.ok===true?"Correct":"For review"));list.append(l)}}));r.append(list,button("Print / Save as PDF",()=>window.print(),"on"),button("Back to practice",()=>render(true)));h.focus()}
+render();
+</script></html>
