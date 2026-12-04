@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The Missing Trophy | English Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f8ff;color:#182344;font:clamp(17px,3vw,20px)/1.55 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:16px}header,section{border-radius:24px;padding:clamp(17px,4vw,32px);margin-bottom:15px}header{background:#242d62;color:#fff}section{background:white;border:2px solid #d5e0f3}h1,h2,p{margin:0 0 .55em}small{font-weight:800;letter-spacing:.07em;color:#93ffd9}.pill{display:inline-block;background:#d9fff0;color:#153429;padding:5px 13px;border-radius:20px;font-weight:750}.options{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.options button{flex:1 1 115px}button{padding:10px 15px;min-height:48px;border-radius:13px;border:2px solid transparent;background:#e4e9ff;color:#202b61;font:inherit;font-weight:750;cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #183883;outline-offset:3px}.primary{background:#ffd779;color:#302302}.wrong{background:#ffe5e5;color:#8b1e2d;border-color:#bb3850}.ok{background:#dbfae7;color:#125735;border-color:#328456}.feedback{min-height:1.55em;font-weight:700}.feedback.bad{color:#8b1e2d}.feedback.good{color:#125735}.note{background:#f1edfc;padding:11px 15px;border-radius:14px}.sentence{font-size:clamp(20px,4vw,29px);font-weight:750}.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}.evidence div{background:#e2f8f2;padding:12px;border-radius:13px}.cta{margin-top:8px}textarea{width:100%;min-height:130px;border:2px solid #879abc;border-radius:12px;padding:10px;font:inherit;resize:vertical}[hidden]{display:none!important}.break{background:#fff5d6}@media print{body{background:white}button{display:none!important}header,section{border:1px solid #bbb;color:#161616;background:white}small{color:#333}textarea{display:none}}
+</style>
+<main><header><small>ENGLISH LAB · PAST SIMPLE</small><h1>🏆 The Missing Trophy</h1><p>Yesterday was Sports Day. Now the trophy is missing!</p><span id="progress" class="pill">Case file · 0 / 5 badges</span></header><section id="scene"></section></main>
+<script>
+const data=[
+ {title:'🎭 Warm-up: act it out',intro:'Pick an action. Act it out and let your partner guess. Swap roles.',items:[
+ ['Yesterday, I ___ in the park.',['walk','walked'],'walked','This is a past statement. Add -ed to walk.'],
+ ['Yesterday, we ___ basketball.',['played','play'],'played','Yesterday tells us this happened in the past. Use played.'],
+ ['Yesterday, they ___ the race.',['watch','watched'],'watched','Add -ed to watch in a past statement.']]},
+ {title:'🗺️ Clue 1: the places',intro:'Read the three notes. Take turns answering.',evidence:['🏟️ Sam checked the gym.','🌳 Sam didn’t check the park.','📚 Sam checked the library.'],items:[
+ ['Which place did Sam NOT check?',['The gym','The park','The library'],'The park','Didn’t check tells us the place Sam skipped. Look at the park note.'],
+ ['Did Sam check the gym?',['Yes, he did.','No, he didn’t.'],'Yes, he did.','Look at the gym note. “Checked” means he did it.'],
+ ['Did Sam check the library?',['No, he didn’t.','Yes, he did.'],'Yes, he did.','The library note says “Sam checked”.']]},
+ {title:'🔐 Clue 2: unlock the note',intro:'Read the whole sentence after you choose.',items:[
+ ['Sam ___ the gym yesterday.',['check','checked'],'checked','In a past statement, use checked.'],
+ ['Sam didn’t ___ the park.',['checked','check'],'check','Didn’t already marks the past. Use the base verb: check.'],
+ ['Did Sam ___ the library?',['checked','check'],'check','After Did + Sam, use the base verb: check.'],
+ ['Sam didn’t ___ football.',['play','played'],'play','Didn’t marks the past, so play stays as it is.']]},
+ {title:'🎙️ Clue 3: interview the witness',intro:'Ask the question aloud. Tap the witness button to read the reply.',items:[
+ ['Did you spot the trophy in the gym?',['Keep the gym','Cross out the gym'],'Cross out the gym','“No, I didn’t” rules out the gym.','No, I didn’t.'],
+ ['Did you spot the trophy in the library?',['Keep the library','Cross out the library'],'Keep the library','“Yes, I did” confirms the library.','Yes, I did.'],
+ ['Where is the trophy?',['The gym','The library','The park'],'The library','Use the witness’s yes answer.','I spotted it in one of those places.']]},
+ {title:'📝 Case report: fix the notes',intro:'Find the error. Say the corrected note to your partner.',items:[
+ ['Sam didn’t checked the park.',['Sam didn’t check the park.','Sam didn’t checked the park.'],'Sam didn’t check the park.','After didn’t, use check without -ed.'],
+ ['Did you spotted the trophy?',['Did you spotted the trophy?','Did you spot the trophy?'],'Did you spot the trophy?','Use spot after Did + you.'],
+ ['Yesterday, we play in the gym.',['Yesterday, we played in the gym.','Yesterday, we play in the gym.'],'Yesterday, we played in the gym.','There is no did or didn’t here. Use played to show the past.']]}
+];
+const scene=document.querySelector('#scene'),progress=document.querySelector('#progress');
+const el=id=>document.getElementById(id);
+let g=0,i=0,badges=0,first=0,tries=0;
+function view(s){scene.innerHTML=s;const h=scene.querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true});}
+function score(){progress.textContent='Case file · '+badges+' / 5 badges'}
+function start(){g=i=badges=first=tries=0;score();view('<h2>🔍 Open the case</h2><p>One detective reads. The other chooses. Swap after each card.</p><div class="note"><strong>Past clue:</strong> Yesterday, I <b>played</b>. <br>I <b>didn’t play</b>. · <b>Did</b> you <b>play</b>?</div><button class="primary cta" id="next">Start the mission →</button>');el('next').onclick=round}
+function round(){
+const stage=data[g], [q,options,answer,hint,reply]=stage.items[i];
+view('<h2>'+stage.title+'</h2><p>'+stage.intro+'</p>'+(stage.evidence?'<div class="evidence">'+stage.evidence.map(t=>'<div>'+t+'</div>').join('')+'</div>':'')+'<p class="sentence">'+q+'</p>'+(reply?'<button id="witness">Reveal the witness reply</button><p class="note" id="reply" hidden>'+reply+'</p>':'')+'<div class="options" id="options" '+(reply?'hidden':'')+'>'+options.map((t,j)=>'<button data-j="'+j+'">'+t+'</button>').join('')+'</div><p id="feedback" aria-live="polite" class="feedback"></p><button id="next" class="primary" hidden>Continue →</button>');
+if(reply)el('witness').onclick=()=>{el('reply').hidden=false;el('options').hidden=false;el('options').querySelector('button').focus()};
+const bs=scene.querySelectorAll('[data-j]');let wrong=false;
+bs.forEach(b=>b.onclick=()=>{const f=el('feedback');if(options[+b.dataset.j]!==answer){wrong=true;b.classList.add('wrong');f.className='feedback bad';f.textContent='Try again. '+hint;return}
+if(!wrong)first++;tries++;bs.forEach(x=>x.disabled=true);b.classList.add('ok');f.className='feedback good';f.textContent='Correct! '+hint;el('next').hidden=false;el('next').focus()});
+el('next').onclick=()=>{i++;if(i<stage.items.length){round();return}i=0;g++;badges++;score();if(g===3){pause();return}if(g===5){end();return}round()}
+}
+function pause(){view('<h2>🕺 Detective freeze</h2><p>Pick a move. Act it out. When your partner says “Freeze!”, finish the sentence:</p><p class="note">Yesterday, I …</p><div class="options"><button>Walk!</button><button>Jump!</button><button>Clap!</button></div><p class="feedback" id="move" aria-live="polite"></p><button class="primary" id="next">Interview the witness →</button>');scene.querySelectorAll('.options button').forEach(b=>b.onclick=()=>{el('move').textContent=b.textContent+' Now freeze and say your sentence.'});el('next').onclick=round}
+function end(){view('<h2>🏆 Case closed!</h2><p>You found the trophy in the library.</p><p class="note">First try: <strong>'+first+' / '+tries+'</strong></p><label for="report"><b>Bonus: invent a new hiding place.</b> Write one clue with <i>didn’t</i> or a question with <i>Did</i>.</label><textarea id="report" placeholder="Did you …?"></textarea><p id="printline"></p><div class="options"><button id="print">Print / Save as PDF</button><button id="again">Play again</button></div>');el('print').onclick=()=>{el('printline').textContent=el('report').value;window.print();el('printline').textContent=''};el('again').onclick=start}
+start();
+</script></html>
