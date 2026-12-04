@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly Missions • English Lab</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#fbf7ee;color:#251e38;font:18px/1.55 system-ui}main{max-width:760px;margin:auto;padding:16px}header{background:#483477;color:white;padding:22px;border-radius:20px}h1{line-height:1.15;margin:.25em 0}section{background:white;border:1px solid #e6deef;border-radius:18px;padding:18px;margin:12px 0}button,textarea{font:inherit;color:inherit;background:white;border:2px solid #baa9db;border-radius:10px;padding:10px}button{min-height:44px;margin:4px;cursor:pointer}button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #a34a00}button.active{background:#553a91;color:white}textarea{width:100%;margin-top:8px}a{color:#483477}.note{background:#eee5fa;padding:12px;border-radius:10px;white-space:pre-line}.good,.bad{padding:10px;border-radius:8px}.good{background:#dff3e3;color:#18492a}.bad{background:#fce5e4;color:#81272e}.piece{break-inside:avoid;overflow-wrap:anywhere;border-bottom:1px solid #ccc;padding:10px 0}progress{width:100%;accent-color:#6244a0}@media print{header,#home,nav,#status,#task,button{display:none!important}body{background:white;color:black;font-size:11pt}main,section{padding:0;border:0}}</style>
+<main><header><small>ENGLISH LAB · WEEKLY PRACTICE</small><h1>People &amp; the Past</h1><p>Six missions · Jobs, <b>was / were</b> and childhood</p></header>
+<p id="home"><a href="./index.html">← Student Zone</a></p><nav id="nav" aria-label="Missions"></nav><div id="status"></div><section id="task"></section><section id="report" hidden></section></main>
+<script>
+const missions=[
+["Who does what?","Fíjate en la acción: design, present, build…",[
+["Read the clue. Write the job.","I prepare meals in a restaurant.","chef","Prepare meals = preparar comidas."],
+["Read the clue. Write the job.","I present programmes on television.","TV presenter","Busca qué hace y dónde."],
+["Read the clue. Write the job.","I build houses and fix walls.","builder","La profesión se parece a build."],
+["Use the key words. Write a full sentence.","scientist · do · experiments",null,"Di primero quién y después qué hace. El verbo do cambia con una sola persona.","A scientist does experiments."],
+["Use the key words. Write a full sentence.","actor · act · films",null,"Antes de actor va an. Puedes añadir in para indicar dónde.","An actor acts in films."]]],
+["Past forms","I / he / she / it → was. You / we / they → were.",[
+["Complete the sentence.","My favourite game ___ chess.","was","My favourite game es una sola cosa."],
+["Complete the sentence.","My grandparents ___ teachers in 1980.","were","My grandparents equivale a they."],
+["Complete with wasn’t or weren’t.","We ___ at home. We were at school.","weren't","We va con were; aquí lo necesitas en negativo."],
+["Complete with wasn’t or weren’t.","I ___ nervous. I was excited.","wasn't","I va con was; aquí lo necesitas en negativo."],
+["Correct the mistake. Write the full sentence.","The two musicians was tired.","The two musicians were tired","The two musicians indica dos personas: they."]]],
+["Build the question","Pon Was o Were delante de quien realiza la acción o aparece descrito.",[
+["Order the words. Write the question.","at school · the twins · were · yesterday","Were the twins at school yesterday","The twins = they. Empieza por Were."],
+["Use the key words. Write a question.","your aunt · journalist","Was your aunt a journalist","Tu tía es una persona: Was. Recuerda a journalist."],
+["Write a short answer.","Was your aunt a journalist? YES","Yes, she was","En la respuesta, sustituye your aunt por she."],
+["Write a short answer.","Were the twins at school? NO","No, they weren't","Usa they y una forma negativa."],
+["Use the key words. Write a question.","your favourite toy · red kite","Was your favourite toy a red kite","Empieza con Was y añade a red kite al final."]]],
+["Fix the museum cards","Lee el dato real antes de escribir la corrección.",[
+["Read and correct. Write both parts.","In 1990 · Ada: chef. Card: Ada was a musician.","No, she wasn't. She was a chef","Niega con she wasn’t y luego indica el trabajo correcto."],
+["Read and correct. Write both parts.","In 1990 · Sam and Jo: builders. Card: They were scientists.","No, they weren't. They were builders","Son dos personas: they weren’t / they were."],
+["Correct the mistake. Write the full sentence.","My uncle was musician.","My uncle was a musician","Con una profesión en singular falta a/an."],
+["Write the question that goes with this answer.","Yes, he was. He was a TV presenter.",null,"Empieza por Was he…? y usa la profesión del texto.","Was he a TV presenter?"]]],
+["Read the postcard","Subraya mentalmente la pista del texto. No necesitas traducirlo entero.",[
+["Answer in a full sentence.","Where was the writer at the age of eight?",null,"Busca el lugar junto a I was eight.","The writer was in York."],
+["Answer in a full sentence.","What was the writer’s aunt’s job?",null,"Busca aunt en el texto.","She was an inventor."],
+["Write a short answer.","Were the cousins quiet?","No, they weren't","Busca cómo describe a los primos: noisy."],
+["Correct the sentence.","The writer’s favourite toy was a kite.",null,"Elige el juguete del narrador y corrige el dato.","The writer’s favourite toy was a green robot."]],
+"When I was eight, I was in York with my aunt. She was an inventor. My cousins were noisy, but I was quiet. My favourite toy was a green robot. My cousins’ favourite toy was a kite. We were happy together."],
+["Write from clues","Apunta palabras clave, prueba la frase en voz alta y revisa el verbo antes de guardarla.",[
+["Use the clues. Write two full sentences.","cousins · twelve · noisy",null,"Son dos personas: they. Puedes escribir una frase sobre la edad y otra sobre el carácter.","My cousins were twelve. They were noisy."],
+["Write 4–5 sentences about your childhood.","Include your age, what you were like, your favourite toy and your favourite food. Use was and wasn’t at least once. You can invent the details.",null,"Palabras clave: age · character · toy · food. Si necesitas arrancar: When I was little…"]]]
+];
+const E=id=>document.getElementById(id), K="weekly-people-past-01";let state={},i=0,j=0;
+try{state=JSON.parse(localStorage.getItem(K))||{}}catch{}
+const total=missions.reduce((a,m)=>a+m[2].length,0);
+function put(){try{localStorage.setItem(K,JSON.stringify(state))}catch{}}
+function n(tag,s,cls){let a=document.createElement(tag);if(s)a.textContent=s;if(cls)a.className=cls;return a}
+function button(s,fn,cls){let a=n("button",s,cls);a.type="button";a.onclick=fn;return a}
+function norm(s){return s.toLowerCase().replace(/’/g,"'").replace(/\b(wasn't|weren't)\b/g,x=>x==="wasn't"?"was not":"were not").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim()}
+function showProgress(){let p=n("progress");p.max=total;p.value=Object.values(state).filter(x=>x.checked).length;p.setAttribute("aria-label","Saved activities");E("status").replaceChildren(n("small",p.value+" / "+total+" activities checked or saved"),p)}
+function render(focus){
+ let [name,tip,items,passage]=missions[i],[instruction,clue,answer,hint,example]=items[j],id=i+"-"+j,task=E("task");
+ task.hidden=false;E("report").hidden=true;
+ E("nav").replaceChildren(...missions.map((m,k)=>{let b=button((k+1)+". "+m[0],()=>{i=k;j=0;render(true)},k===i?"active":"");if(k===i)b.setAttribute("aria-current","true");return b}));
+ let h=n("h2",name);h.tabIndex=-1;task.replaceChildren(n("small","MISSION "+(i+1)+" / 6 · TASK "+(j+1)+" / "+items.length),h,n("p",instruction));
+ if(passage)task.append(n("p",passage,"note"));task.append(n("p",clue,"note"));
+ let tipBox=n("details");tipBox.append(n("summary","Quick tip"),n("p",tip));task.append(tipBox);
+ let label=n("label","Your answer");label.htmlFor="answer";let x=n("textarea");x.id="answer";x.rows=answer?2:4;x.value=state[id]?.value||"";
+ let f=n("p");f.setAttribute("aria-live","polite");task.append(label,x,f);
+ x.oninput=()=>{state[id]={value:x.value};put();showProgress();f.replaceChildren();f.className=""};
+ task.append(button(answer?"Check answer":"Save answer",()=>{
+ if(!x.value.trim()){f.className="";f.textContent="Write an answer first.";return}
+ let got=norm(x.value),expected=answer&&norm(answer),ok=answer?(got===expected||(i===0&&got.replace(/^an? /,"")===expected)):null;
+ state[id]={value:x.value,checked:true,ok};put();showProgress();
+ f.className=ok===true?"good":ok===false?"bad":"note";
+ f.textContent=ok===true?"Correct! "+hint:ok===false?"Try again. "+hint:"Saved for review. Read your sentence aloud and check was / were, capitals and punctuation.";
+ if(ok!==true&&(answer||example))f.append(document.createElement("br"),button("Show a model",()=>{f.textContent="Model: "+(example||answer+(instruction.includes("question")?"?":i===0?"":"."))}));
+ },"active"),button("Hint",()=>{f.className="note";f.textContent=hint}),button("Next →",()=>{if(j+1<items.length)j++;else if(i<5){i++;j=0}else{return results()}render(true)}),button("Results",results));
+ showProgress();if(focus)h.focus();
+}
+function results(){
+ E("task").hidden=true;let r=E("report");r.hidden=false;let h=n("h2","My results");h.tabIndex=-1;
+ let v=Object.values(state);r.replaceChildren(h,n("p",v.filter(x=>x.checked).length+" / "+total+" checked or saved · "+v.filter(x=>x.ok===true).length+" matched the answer key. Open answers are for teacher review."));
+ missions.forEach((m,k)=>m[2].forEach((q,l)=>{let x=state[k+"-"+l];if(!x?.value?.trim())return;let row=n("article","","piece");row.append(n("strong",m[0]+" · "+(l+1)),n("p",q[1]),n("p",x.value),n("small",x.ok===true?"Correct":x.ok===false?"Review with the model":"For teacher review"));r.append(row)}));
+ r.append(button("Print / Save as PDF",()=>window.print(),"active"),button("Back to practice",()=>render(true)));h.focus();
+}
+render();
+</script></html>
